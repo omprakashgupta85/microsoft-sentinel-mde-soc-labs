@@ -7,3 +7,13 @@ Hands-on homelab covering registering and enrolling Windows test device `VM44` i
 
 ## Full Walkthrough
 - [View Full MDE Lab 1 Walkthrough with Screenshots (PDF)](lab-01-intune-enrollment-mde-onboarding.pdf)
+
+## Production Note: Fleet-Wide Sensor Health Monitoring
+While this lab verified onboarding on a single test device, in production I would monitor fleet-wide onboarding and sensor health using the `DeviceInfo` table in Microsoft Defender XDR Advanced Hunting (`OnboardingStatus` and `SensorHealthState`) alongside the Defender portal's Device health report, then check `DeviceProcessEvents` to confirm live telemetry is actively flowing from onboarded endpoints.
+
+**Check onboarding status & sensor health (`DeviceInfo`):**
+```kql
+DeviceInfo
+| summarize arg_max(Timestamp, *) by DeviceId
+| where SensorHealthState != "Active"
+| project Timestamp, DeviceName, OSPlatform, OSBuild, OnboardingStatus, SensorHealthState
