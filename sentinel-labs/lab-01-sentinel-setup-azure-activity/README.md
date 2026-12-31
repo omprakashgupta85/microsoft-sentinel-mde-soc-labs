@@ -6,5 +6,5 @@ Foundational homelab covering Microsoft Sentinel setup on a Log Analytics worksp
 > Note: All screenshots come from an isolated personal lab environment using temporary test accounts and resources not reused elsewhere. Lab resources were deleted after testing.
 
 ## Full Walkthrough
-- [View Full Lab 1 Walkthrough with Screenshots (PDF)](lab-01-sentinel-setup-azure-activity.pdf)
+- [View Full Lab 1 Walkthrough with Screenshots (PDF)](./lab-01-sentinel-setup-azure-activity.pdf)
   
